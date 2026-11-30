@@ -9,6 +9,7 @@
 #   python main.py --no-show       # enregistre les images sans les afficher
 
 import argparse
+import os
 import random
 import time
 
@@ -18,7 +19,8 @@ from src.algo_meta import recuit_simule, recherche_tabou, algorithme_genetique
 from src import visualization as viz
 
 
-FICHIER_VILLES = "data/AlgeriaCities.csv"
+# Chemin construit a partir de main.py : fonctionne quel que soit le dossier courant.
+FICHIER_VILLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "AlgeriaCities.csv")
 
 # (nom affiché, fonction, paramètres). L'ordre fixe aussi la couleur de chaque méthode.
 METHODES = [
@@ -63,7 +65,7 @@ def main():
     afficher = not args.no_show
 
     villes = charger_villes(FICHIER_VILLES)
-    print("%d villes chargées, départ : %s\n" % (len(villes), villes[0][0]))
+    print(f"{len(villes)} villes chargées, départ : {villes[0][0]}\n")
 
     resultats = []
     for k, (nom, fonction, params) in enumerate(METHODES):
@@ -72,19 +74,19 @@ def main():
         print("=" * 70)
         r = executer(nom, fonction, params, villes, viz.COULEURS[k])
         afficher_trajet(r["trajet"], villes)
-        print("Temps d'exécution : %.2f s\n" % r["duree"])
+        print(f"Temps d'exécution : {r['duree']:.2f} s\n")
         resultats.append(r)
 
     # Tableau récapitulatif, trié du plus court au plus long.
     print("=" * 70)
     print("RÉCAPITULATIF")
     print("=" * 70)
-    print("%-24s %14s %10s" % ("Méthode", "Distance (km)", "Temps (s)"))
+    print(f"{'Méthode':<24} {'Distance (km)':>14} {'Temps (s)':>10}")
     for r in sorted(resultats, key=lambda r: r["cout"]):
-        print("%-24s %14.2f %10.2f" % (r["nom"], r["cout"], r["duree"]))
+        print(f"{r['nom']:<24} {r['cout']:>14.2f} {r['duree']:>10.2f}")
 
     meilleur = min(resultats, key=lambda r: r["cout"])
-    print("\nMeilleure méthode : %s (%.2f km)" % (meilleur["nom"], meilleur["cout"]))
+    print(f"\nMeilleure méthode : {meilleur['nom']} ({meilleur['cout']:.2f} km)")
 
     # Graphiques.
     images = [

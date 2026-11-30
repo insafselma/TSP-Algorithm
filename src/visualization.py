@@ -73,7 +73,7 @@ def tracer_villes(villes, dossier="resultats", afficher=True):
     for nom, x, y in villes:
         ax.annotate(nom, (x, y), xytext=(5, 4), textcoords="offset points",
                     fontsize=8, color=TEXTE)
-    ax.set_title("Représentation spatiale des %d villes d'Algérie" % len(villes),
+    ax.set_title(f"Représentation spatiale des {len(villes)} villes d'Algérie",
                  color=TEXTE, loc="left", fontsize=12)
     ax.set_xlabel("x (km)", color=TEXTE_SECONDAIRE)
     ax.set_ylabel("y (km)", color=TEXTE_SECONDAIRE)
@@ -95,7 +95,7 @@ def tracer_trajets(resultats, villes, dossier="resultats", afficher=True):
     for k, r in enumerate(resultats):
         ax = axes[k]
         _dessiner_trajet(ax, r["trajet"], villes, r["couleur"], noms=True)
-        ax.set_title("%s — %.1f km" % (r["nom"], r["cout"]),
+        ax.set_title(f"{r['nom']} — {r['cout']:.1f} km",
                      color=TEXTE, loc="left", fontsize=10)
 
     # Masque les cases vides éventuelles.
@@ -112,7 +112,7 @@ def tracer_meilleur(resultat, villes, dossier="resultats", afficher=True):
     """Grande carte du meilleur circuit toutes méthodes confondues."""
     fig, ax = plt.subplots(figsize=(10, 6))
     _dessiner_trajet(ax, resultat["trajet"], villes, resultat["couleur"], noms=True)
-    ax.set_title("Meilleur circuit : %s — %.1f km" % (resultat["nom"], resultat["cout"]),
+    ax.set_title(f"Meilleur circuit : {resultat['nom']} — {resultat['cout']:.1f} km",
                  color=TEXTE, loc="left", fontsize=12)
     ax.set_xlabel("x (km)", color=TEXTE_SECONDAIRE)
     ax.set_ylabel("y (km)", color=TEXTE_SECONDAIRE)
@@ -130,7 +130,7 @@ def tracer_comparaison(resultats, dossier="resultats", afficher=True):
     barres = ax.barh(noms, couts, height=0.6, color=COULEURS[0], edgecolor="white", linewidth=2)
     for barre, c in zip(barres, couts):
         ax.text(barre.get_width() + max(couts) * 0.01, barre.get_y() + barre.get_height() / 2,
-                "%.1f km" % c, va="center", fontsize=8.5, color=TEXTE)
+                f"{c:.1f} km", va="center", fontsize=8.5, color=TEXTE)
     ax.set_xlim(0, max(couts) * 1.12)
     ax.set_xlabel("Distance totale (km)", color=TEXTE_SECONDAIRE)
     ax.set_title("Comparaison des méthodes", color=TEXTE, loc="left", fontsize=12)
@@ -158,7 +158,7 @@ def tracer_convergence(resultats, dossier="resultats", afficher=True):
         # La distance finale figure dans la légende (les courbes finissent
         # souvent très proches : des étiquettes en bout de ligne se chevauchent).
         ax.plot(avancement, h, color=r["couleur"], linewidth=2,
-                label="%s — %.1f km" % (r["nom"], h[-1]))
+                label=f"{r['nom']} — {h[-1]:.1f} km")
 
     ax.set_xlim(0, 100)
     ax.set_xlabel("Avancement de l'algorithme (%)", color=TEXTE_SECONDAIRE)

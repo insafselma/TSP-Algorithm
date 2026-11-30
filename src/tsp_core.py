@@ -227,7 +227,7 @@ def afficher_trajet(trajet, villes):
     # Affiche les noms séparés par une flèche pour visualiser l'ordre de visite.
     print(" -> ".join(noms))
     # Affiche le coût calculé avec deux chiffres après la virgule.
-    print("Distance totale : %.2f km" % cout_trajet(trajet, villes))
+    print(f"Distance totale : {cout_trajet(trajet, villes):.2f} km")
 
 
 # Fonction tracer_trajet : affiche une représentation graphique du trajet.
@@ -261,7 +261,7 @@ def tracer_trajet(trajet, villes, titre="Trajet"):
         plt.text(v[1], v[2], v[0], fontsize=7)
 
     # Ajoute le titre et la distance du trajet, arrondie à un chiffre après la virgule.
-    plt.title(titre + " : %.1f km" % cout_trajet(trajet, villes))
+    plt.title(f"{titre} : {cout_trajet(trajet, villes):.1f} km")
     # Nomme l'axe horizontal (coordonnée x en kilomètres).
     plt.xlabel("x (km)")
     # Nomme l'axe vertical (coordonnée y en kilomètres).
