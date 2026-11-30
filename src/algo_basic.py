@@ -1,8 +1,6 @@
 # Random, Local Search, Hill Climbing
 
-from board import *
-
-
+from src.tsp_core import *
 def recherche_aleatoire(villes, nombre_iterations=10000):
     best = trajet_aleatoire(len(villes))               # solution initiale au hasard
     cout_best = cout_trajet(best, villes)
